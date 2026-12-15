@@ -30,3 +30,12 @@ case class DataQuality(
 
 )
 
+//D2
+case class CropRecord(
+  state: String,
+  district: String,
+  crop: String,
+  season: String,
+  area: Double,
+  production: Double
+)

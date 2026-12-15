@@ -1,6 +1,6 @@
 # Design (write before your first AI prompt)
 
-Date:12 December 2026
+Date:16 December 2026
 
 
 
@@ -14,4 +14,8 @@ Date:12 December 2026
 
 
 **2. Distinction Challenge: D2 Dataset-generic analyses**
+
+This project implements D2 by using a Metrics[T] type class with dataset-specific given instances. The shared Q1–Q3 analysis algorithms will operate on both the original NYC Restaurants dataset and the second Crop Production Statistics — India dataset without duplicating the analysis logic.
+
+The implementation demonstrates parametric polymorphism, abstraction, and separation between analytical operations and dataset-specific field mappings.
 
