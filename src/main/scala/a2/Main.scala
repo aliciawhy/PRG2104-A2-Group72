@@ -1,13 +1,23 @@
+
 package a2
 
-/** Entry point: `sbt "run <file>"`; with no argument reads data/dataset.csv.
-  * Print ONLY the five sections to standard output (see brief, Section 1.4). */
+import a2.io.CsvLoader
+import a2.analysis.*
+import a2.report.ReportFormatter
+
+/** Entry point for the assignment. */
 @main def analyse(args: String*): Unit =
   val path = args.headOption.getOrElse("data/dataset.csv")
-  Console.err.println(s"Reading $path")
-  // TODO: load with io, report data quality, run the Analysis instances from analysis, format with report
-  println("== DATA QUALITY ==")
-  println("== Q1 ==")
-  println("== Q2 ==")
-  println("== Q3 ==")
-  println("== Q4 ==")
+
+  val (orders, quality) = CsvLoader.load(path)
+
+  val sections = Seq(
+    ("Q1", Q1Analysis.run(orders)),
+    ("Q2", Q2Analysis.run(orders)),
+    ("Q3", Q3Analysis.run(orders)),
+    ("Q4", Q4Analysis.run(orders))
+  )
+
+  println(
+    ReportFormatter.formatFullReport(quality, sections)
+  )

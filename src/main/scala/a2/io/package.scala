@@ -1,92 +1,195 @@
+
 package a2.io
 
 import a2.model.*
 import scala.io.Source
 import scala.util.Using
 
-/** Load and validate CSV food order records with respect to RFC 4180 rules*/
+/** Loads and validates CSV records. */
 object CsvLoader:
-  def load(path:String): (List[FoodOrder], DataQuality) =
-    // raw lines from dataset.csv
-    val lines = Using.resource(Source.fromFile(path, "UTF-8"))(_.getLines().toList)
-    parseLines(lines)
 
-  def parseLines(lines: List[String]): (List[FoodOrder], DataQuality) = {
-    // remove empty lines
-    lines.filter(_.trim.nonEmpty) match {
-      // if empty file return 0 parsed rows
-      case Nil =>
-        (Nil, DataQuality(0,0,0))
-      //split the header from the records
-      case headerLine :: dataLines =>
-        val headers = splitCsvLine(headerLine).map(_.trim)
-        // pair each column name with its index number to create lookup table
-        val colIndex = headers.zipWithIndex.toMap
-        
-        val (validRows, _, errMap) =
-          dataLines.foldLeft((Vector.empty[FoodOrder], Set.empty[String], Map.empty[ParseError, Int])) {
-            case ((acc, seen, errs), line) =>
-              validateRow(splitCsvLine(line), line, headers.length, colIndex, seen) match
-                case Right(order) => (acc :+ order, seen + line, errs) // if right, add the FoodOrder to the accumulator
-                case Left(err)    => (acc, seen, errs.updated(err, errs.getOrElse(err, 0) + 1)) // if left, increment error count
-          }
+  def load(path: String): (List[FoodOrder], DataQuality) =
+    val text =
+      Using.resource(Source.fromFile(path, "UTF-8"))(_.mkString)
+    parseText(text)
 
-        val accepted = validRows.size // number of validated rows
-        val rejected = errMap.values.sum // number of errors 
-        // returns cleaned list of food orders and data quality report
-        (validRows.toList, DataQuality(accepted + rejected, accepted, rejected, errMap))
-    }
-  }
+  def parseLines(lines: List[String]): (List[FoodOrder], DataQuality) =
+    parseText(lines.mkString("\n"))
 
-  private def validateRow(
-    fields: Vector[String],
-    rawLine: String,
-    expectedCols: Int,
-    colIndex: Map[String, Int],
-    seen: Set[String]
-  ): Either[ParseError, FoodOrder] = {
-    if fields.length != expectedCols then Left(WrongColumnCount(expectedCols, fields.length))
-    else
-      //check if required fields are missing - raise MissingField error
-      def req(col: String): Either[ParseError, String] =
-        colIndex.get(col).flatMap(fields.lift).map(_.trim).filter(_.nonEmpty).toRight(MissingField(col))
-      // convert string into double for the numeric columns  
-      def num(col: String, raw: String): Either[ParseError, Double] =
-        raw.toDoubleOption.filter(_.isFinite).toRight(BadNumber(col, raw))
-      
-      // if left, then return ParseError
-      for
-        name <- req("restaurant_name")
-        costStr <- req("cost_of_the_order")
-        day <- req("day_of_the_week")
-        prepStr <- req("food_preparation_time")
-        delStr <- req("delivery_time")
-        cost <- num("cost_of_the_order", costStr)
-        prep <- num("food_preparation_time", prepStr)
-        deliv <- num("delivery_time", delStr)
-        
-        // checks if this line has not been accepted yet, or else raise DuplicateFound error (left)
-        _ <- Either.cond(!seen.contains(rawLine), (), DuplicateFound(rawLine))
-      // FoodOrder validated successfully if no Left(error) detected
-      yield FoodOrder(name, cost, day, prep, deliv)
-  }
+  def parseText(text: String): (List[FoodOrder], DataQuality) =
+    val records = parseCsvRecords(text)
+      .filterNot { case (_, raw) => raw.trim.isEmpty }
 
-  // splits a single row into individual column strings + handles double quoted fields and commas
-  def splitCsvLine(line: String): Vector[String] =
-    val (fields, lastBuf, _) = {
-      // pair each character with its index position and iterate through each character of the line
-      line.zipWithIndex.foldLeft((Vector.empty[String], new StringBuilder, false)) {
-        case ((acc, buf, inQuotes), (ch, i)) =>
-          if ch == '"' && inQuotes && line.lift(i + 1).contains('"') then
-            (acc, buf.append('"'), inQuotes) // handle double quotes in csv
-          else if ch == '"' && i > 0 && line.lift(i - 1).contains('"') && inQuotes then
-            (acc, buf, inQuotes) // skip appending the second quote of ""
-          else if ch == '"' then 
-            (acc, buf, !inQuotes) // normal opening or closing quote
-          else if ch == ',' && !inQuotes then
-            (acc :+ buf.toString, new StringBuilder, false) // if reached a comma, reset buffer and move on to next column field
-          else
-            (acc, buf.append(ch), inQuotes)
+    if records.isEmpty then
+      return (Nil, DataQuality(0, 0, 0))
+
+    val header = records.head
+    val data = records.tail
+
+    val headers = header._1.map(_.trim)
+    val indexes = headers.zipWithIndex.toMap
+
+    val (acceptedRows, rejected, errors, _) =
+      data.foldLeft(
+        (
+          List.empty[FoodOrder],
+          0,
+          Map.empty[ParseError, Int],
+          Set.empty[String]
+        )
+      ) {
+        case ((accepted, rejectedCount, errorCounts, acceptedRaw), (fields, raw)) =>
+          validate(fields, headers, indexes) match
+            case Right(order) =>
+              if acceptedRaw.contains(raw) then
+                val error = DuplicateFound(raw)
+                (
+                  accepted,
+                  rejectedCount + 1,
+                  errorCounts.updated(
+                    error,
+                    errorCounts.getOrElse(error, 0) + 1
+                  ),
+                  acceptedRaw
+                )
+              else
+                (
+                  accepted :+ order,
+                  rejectedCount,
+                  errorCounts,
+                  acceptedRaw + raw
+                )
+
+            case Left(error) =>
+              (
+                accepted,
+                rejectedCount + 1,
+                errorCounts.updated(
+                  error,
+                  errorCounts.getOrElse(error, 0) + 1
+                ),
+                acceptedRaw
+              )
       }
-    }
-    fields :+ lastBuf.toString // append the last column to fields
+
+    val read = data.size
+
+    (
+      acceptedRows,
+      DataQuality(read, acceptedRows.size, rejected, errors)
+    )
+
+  private def validate(
+      fields: Vector[String],
+      headers: Vector[String],
+      indexes: Map[String, Int]
+  ): Either[ParseError, FoodOrder] =
+
+    if fields.size != headers.size then
+      Left(WrongColumnCount(headers.size, fields.size))
+    else
+      def required(column: String): Either[ParseError, String] =
+        indexes
+          .get(column)
+          .flatMap(fields.lift)
+          .map(_.trim)
+          .filter(_.nonEmpty)
+          .toRight(MissingField(column))
+
+      def numeric(
+          column: String,
+          value: String
+      ): Either[ParseError, Double] =
+        value.trim
+          .toDoubleOption
+          .filter(_.isFinite)
+          .toRight(BadNumber(column, value))
+
+      for
+        restaurant <- required("restaurant_name")
+        costText <- required("cost_of_the_order")
+        day <- required("day_of_the_week")
+        prepText <- required("food_preparation_time")
+        deliveryText <- required("delivery_time")
+
+        cost <- numeric("cost_of_the_order", costText)
+        prep <- numeric("food_preparation_time", prepText)
+        delivery <- numeric("delivery_time", deliveryText)
+      yield FoodOrder(
+        restaurant,
+        cost,
+        day,
+        prep,
+        delivery
+      )
+
+  /** Parses CSV records, including quoted commas and embedded newlines. */
+  def parseCsvRecords(
+      input: String
+  ): Vector[(Vector[String], String)] =
+
+    val records = Vector.newBuilder[(Vector[String], String)]
+
+    val field = new StringBuilder
+    val raw = new StringBuilder
+
+    var fields = Vector.empty[String]
+    var inQuotes = false
+    var i = 0
+
+    def finishField(): Unit =
+      fields = fields :+ field.toString
+      field.clear()
+
+    def finishRecord(): Unit =
+      finishField()
+      records += ((fields, raw.toString))
+      fields = Vector.empty
+      raw.clear()
+
+    while i < input.length do
+      val ch = input.charAt(i)
+
+      if inQuotes then
+        raw.append(ch)
+
+        if ch == '"' &&
+            i + 1 < input.length &&
+            input.charAt(i + 1) == '"' then
+          field.append('"')
+          raw.append('"')
+          i += 1
+        else if ch == '"' then
+          inQuotes = false
+        else
+          field.append(ch)
+
+      else
+        ch match
+          case '"' =>
+            inQuotes = true
+            raw.append(ch)
+
+          case ',' =>
+            finishField()
+            raw.append(ch)
+
+          case '\n' =>
+            finishRecord()
+
+          case '\r' =>
+            if i + 1 < input.length &&
+                input.charAt(i + 1) == '\n' then
+              i += 1
+            finishRecord()
+
+          case other =>
+            field.append(other)
+            raw.append(other)
+
+      i += 1
+
+    if raw.nonEmpty || field.nonEmpty || fields.nonEmpty then
+      finishRecord()
+
+    records.result()
