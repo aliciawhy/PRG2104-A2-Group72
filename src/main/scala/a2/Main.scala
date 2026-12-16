@@ -20,10 +20,6 @@ import a2.report.ReportFormatter
     ("Q4", Q4Analysis.run(orders))
   )
 
-  println("========================================")
-  println("DATASET 1: NYC RESTAURANTS")
-  println("========================================")
-
   println(ReportFormatter.formatFullReport(quality, restaurantSections))
 
   // Dataset 2: Crop Production Statistics.
@@ -37,15 +33,12 @@ import a2.report.ReportFormatter
       ("Q3", GenericAnalyses.q3(crops))
     )
 
-    println()
-    println("========================================")
-    println("DATASET 2: CROP PRODUCTION STATISTICS")
-    println("========================================")
-
-    cropSections.foreach { case (name, results) =>
-      println(s"== $name ==")
-      results.foreach(println)
+    // ai-assisted: #6 (R)
+    val cropReport = cropSections.flatMap { case (name, results) =>
+      ReportFormatter.formatSection(name, results)
     }
 
-    println(s"Accepted crop records: ${crops.size}")
+    println()
+    println("DATASET 2: CROP PRODUCTION STATISTICS")
+    println(cropReport.mkString("\n"))
   }

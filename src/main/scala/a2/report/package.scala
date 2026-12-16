@@ -3,14 +3,14 @@ package a2.report
 import a2.model.*
 import java.util.Locale
 
-/** Formats data quality and Q1–Q4 analysis results into five sections */
+/** Formats data quality and Q1–Q4 analysis results into five sections */ 
 object ReportFormatter:
 
-  // Formats a Double to 2 decimal places using standard US decimal point (no comma)
+  /** Formats a Double to 2 decimal places using standard US decimal point (no comma) */
   def formatNum(value: Double): String =
     String.format(Locale.US, "%.2f", value)
 
-  // Formats the Data Quality section
+  /** Formats the Data Quality section */
   def formatDataQuality(quality: DataQuality): Seq[String] =
     val qualitySummary = Seq(
       "== DATA QUALITY ==",
@@ -28,11 +28,11 @@ object ReportFormatter:
 
     qualitySummary ++ errorBreakdown
 
-  // Formats a named section title with its result lines
+  /** Formats a named section title with its result lines */
   def formatSection(sectionTitle: String, lines: Seq[String]): Seq[String] =
     s"== $sectionTitle ==" +: lines
 
-  // Combines all 5 required sections into the report
+  /** Combines the data quality section and all analysis sections into the report */
   def formatFullReport(
     quality: DataQuality,
     sections: Seq[(String, Seq[String])]

@@ -7,15 +7,27 @@ import scala.util.Using
 
 /** Loads and validates CSV records. */
 object CsvLoader:
-
+  /**Loads records from a UTF-8 CSV file.
+   * @param path the path to the CSV file
+   * @return the accepted food orders and their data quality summary
+   */
   def load(path: String): (List[FoodOrder], DataQuality) =
+    // ai-assisted: #1 (E)
     val text =
       Using.resource(Source.fromFile(path, "UTF-8"))(_.mkString)
     parseText(text)
 
+  /** Parses CSV content supplied as individual lines.
+   * @param lines the CSV content represented as a list of lines
+   * @return the accepted food orders and their data quality summary
+   */
   def parseLines(lines: List[String]): (List[FoodOrder], DataQuality) =
     parseText(lines.mkString("\n"))
 
+  /**  Parses and validates CSV content, including quoted fields and embedded newlines
+   * @param text the complete CSV content
+   * @return the accepted food orders and their data quality summary
+   */
   def parseText(text: String): (List[FoodOrder], DataQuality) =
     val records = parseCsvRecords(text)
       .filterNot { case (_, raw) => raw.trim.isEmpty }
@@ -123,7 +135,10 @@ object CsvLoader:
         delivery
       )
 
-  /** Parses CSV records, including quoted commas and embedded newlines. */
+  /** Parses CSV records, including quoted commas and embedded newlines.
+   * @param input the raw CSV content
+   * @return a vector of parsed fields paired with their original record text
+   */
   def parseCsvRecords(
       input: String
   ): Vector[(Vector[String], String)] =
