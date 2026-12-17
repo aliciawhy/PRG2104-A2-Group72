@@ -65,6 +65,7 @@ object AnalysisHelpers:
     String.format(Locale.US, "%.2f", Double.box(value))
 
 
+// ai-assisted: #3 (D)
 /** D2: Generic Q1-Q3 algorithms shared by different datasets.*/
 object GenericAnalyses:
 
