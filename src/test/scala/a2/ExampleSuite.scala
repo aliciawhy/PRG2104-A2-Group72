@@ -225,6 +225,7 @@ class ExampleSuite extends FunSuite:
     assertEquals(crops.head.season, "Kharif")
     assertEquals(crops.head.production, 100.0)
 
+   // ai-assisted: #6 (valid_orders.csv and malformed_orders.csv)
   test("16. Loads valid CSV fixture"):
     val (orders, quality) =
       CsvLoader.load("src/test/resources/fixtures/valid_orders.csv")
