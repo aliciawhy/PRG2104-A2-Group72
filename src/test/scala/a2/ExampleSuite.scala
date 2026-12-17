@@ -225,7 +225,7 @@ class ExampleSuite extends FunSuite:
     assertEquals(crops.head.season, "Kharif")
     assertEquals(crops.head.production, 100.0)
 
-   // ai-assisted: #6 (valid_orders.csv and malformed_orders.csv)
+  // ai-assisted: #7 (T)
   test("16. Loads valid CSV fixture"):
     val (orders, quality) =
       CsvLoader.load("src/test/resources/fixtures/valid_orders.csv")
@@ -237,7 +237,7 @@ class ExampleSuite extends FunSuite:
     assertEquals(quality.accepted, 4)
     assertEquals(quality.rejected, 0)
 
-    // ai-assisted: #7
+  // ai-assisted: #8 (D)
   test("17. Loads malformed CSV fixture"):
     val (orders, quality) =
       CsvLoader.load("src/test/resources/fixtures/malformed_orders.csv")
@@ -298,37 +298,72 @@ class ExampleSuite extends FunSuite:
       )
     )
 
-  test("20. Runs all four analyses on valid CSV fixture"):
+  test("20. Q1 calculates total costs from CSV fixture"):
     val (orders, _) =
       CsvLoader.load("src/test/resources/fixtures/valid_orders.csv")
 
-    // Q1: Alpha = 20 + 30 = 50, Beta = 40, Gamma = 10.
+    // Alpha = 20 + 30 = 50, Beta = 40, Gamma = 10.
     assertEquals(
       Q1Analysis.run(orders),
       Seq("1|Alpha|50.00", "2|Beta|40.00", "3|Gamma|10.00")
     )
 
-    // Q2: Alpha = (10 + 20) / 2 = 15.
+  test("21. Q2 calculates mean preparation time from CSV fixture"):
+    val (orders, _) =
+      CsvLoader.load("src/test/resources/fixtures/valid_orders.csv")
+
+    // Alpha = (10 + 20) / 2 = 15.
     // Beta = 30 / 1 = 30, Gamma = 40 / 1 = 40.
     assertEquals(
       Q2Analysis.run(orders),
       Seq("Alpha|15.00", "Beta|30.00", "Gamma|40.00")
     )
 
-    // Q3: Top 20% = ceil(0.20 * 3) = 1.
+  test("22. Q3 filters restaurants from CSV fixture"):
+    val (orders, _) =
+      CsvLoader.load("src/test/resources/fixtures/valid_orders.csv")
+
+    // Top 20% = ceil(0.20 * 3) = 1.
     // Beta has the highest mean cost of 40.
     // Overall mean delivery = (25 + 10 + 40) / 3 = 25.
-    // Beta qualifies because 10 is less than 25.
+    // Beta qualifies because 10 < 25.
     assertEquals(
       Q3Analysis.run(orders),
       Seq("Beta|40.00|10.00")
     )
 
-    // Q4: Weekday = 20 + 40 = 60.
+  test("23. Q4 calculates percentage change from CSV fixture"):
+    val (orders, _) =
+      CsvLoader.load("src/test/resources/fixtures/valid_orders.csv")
+
+    // Weekday = 20 + 40 = 60.
     // Weekend = 30 + 10 = 40.
     // Change = ((40 - 60) / 60) * 100 = -33.33%.
     assertEquals(
       Q4Analysis.run(orders),
       Seq("Weekend|-33.33")
     )
-  
+
+  test("24. Q1 excludes rejected records from malformed CSV fixture"):
+    val (orders, _) =
+      CsvLoader.load("src/test/resources/fixtures/malformed_orders.csv")
+
+    // Only two valid records remain.
+    // Beta, Restaurant = 30, Alpha = 20.
+    // The duplicate Alpha record must not increase its total.
+    assertEquals(
+      Q1Analysis.run(orders),
+      Seq("1|Beta, Restaurant|30.00", "2|Alpha|20.00")
+    )
+
+  test("25. Q4 excludes rejected records from malformed CSV fixture"):
+    val (orders, _) =
+      CsvLoader.load("src/test/resources/fixtures/malformed_orders.csv")
+
+    // Accepted weekday total = 20.
+    // Accepted weekend total = 30.
+    // Change = ((30 - 20) / 20) * 100 = 50%.
+    assertEquals(
+      Q4Analysis.run(orders),
+      Seq("Weekend|50.00")
+    )
