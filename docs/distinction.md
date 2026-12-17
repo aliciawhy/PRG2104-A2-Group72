@@ -1,5 +1,5 @@
 # Distinction Challenge: D2 — Dataset-Generic Analyses
-
+<!-- ai-assisted: #10 (R) -->
 This project implements D2 using a `Metrics[T]` type class to allow the same Q1–Q3 analysis algorithms to operate on two different datasets without duplicating the analysis logic.
 
 The `Metrics[T]` trait defines the fields required by each analysis, including entity names and numerical values. Given instances are provided for `FoodOrder` and `CropRecord`, mapping the NYC restaurant dataset and Crop Production Statistics dataset to the shared analytical operations.
