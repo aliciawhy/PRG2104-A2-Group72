@@ -8,13 +8,15 @@ import scala.util.Using
 /** Loads and validates Crop Production Statistics records. */
 object CropCsvLoader:
 
-  /** Reads a UTF-8 CSV file from `path` and returns validated [[CropRecord]] entries. */
+  // ai-assisted: #7 (B)
+
+  /** Reads a UTF-8 CSV file from `path` and returns validated CropRecord entries. */
   def load(path: String): List[CropRecord] =
     val text =
       Using.resource(Source.fromFile(path, "UTF-8"))(_.mkString)
     parseText(text)
 
-  /** Parses raw CSV text into validated [[CropRecord]] entries. */
+  /** Parses raw CSV text into validated CropRecord entries. */
   def parseText(text: String): List[CropRecord] =
     val records = CsvLoader.parseCsvRecords(text)
       .filterNot { case (_, raw) => raw.trim.isEmpty }
@@ -22,7 +24,6 @@ object CropCsvLoader:
     if records.isEmpty then
       return Nil
 
-    // Trim headers to handle names such as "District " and "Area ".
     val headers = records.head._1.map(
       _.trim.stripPrefix("\uFEFF")
     )
@@ -46,8 +47,8 @@ object CropCsvLoader:
       )
 
     records.tail.flatMap { case (fields, _) =>
-  validate(fields, headers, indexes)
-}.toList
+      validate(fields, headers, indexes)
+    }.toList
 
   private def validate(
       fields: Vector[String],
