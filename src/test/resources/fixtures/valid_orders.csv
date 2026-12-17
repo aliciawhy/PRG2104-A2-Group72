@@ -1,0 +1,5 @@
+restaurant_name,cost_of_the_order,day_of_the_week,food_preparation_time,delivery_time
+Alpha,20,Weekday,10,20
+Alpha,30,Weekend,20,30
+Beta,40,Weekday,30,10
+Gamma,10,Weekend,40,40
