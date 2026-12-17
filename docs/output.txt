@@ -1,0 +1,209 @@
+== DATA QUALITY ==
+read|1898
+accepted|1898
+rejected|0
+== Q1 ==
+1|Shake Shack|3579.53
+2|The Meatball Shop|2145.21
+3|Blue Ribbon Sushi|1903.95
+4|Blue Ribbon Fried Chicken|1662.29
+5|Parm|1112.76
+== Q2 ==
+'wichcraft|28.00
+12 Chairs|27.00
+5 Napkin Burger|30.20
+67 Burger|20.00
+Alidoro|34.00
+Amma|26.25
+Amy Ruth's|28.67
+Anjappar Chettinad|21.00
+Asuka Sushi|26.00
+Aurora|30.50
+Balade|25.00
+Balthazar Boulangerie|28.00
+Barbounia|28.33
+Bareburger|27.41
+Benihana|23.80
+Bhatti Indian Grill|26.50
+Big Daddy's|27.00
+Big Wong Restaurant _¤¾Ñ¼|34.00
+Bistango|24.50
+Blue Ribbon Brooklyn|27.25
+Blue Ribbon Fried Chicken|27.20
+Blue Ribbon Sushi|27.92
+Blue Ribbon Sushi Bar & Grill|26.30
+Blue Ribbon Sushi Izakaya|28.72
+Boqueria|28.78
+Bubby's|31.33
+Bukhara Grill|26.00
+Burger Joint|27.50
+Byblos Restaurant|32.50
+Cafe Habana|26.75
+Cafe Mogador|25.28
+Cafe de La Esquina|27.00
+Cafeteria|29.33
+CafÌ© China|26.50
+Carmine's|29.00
+Chipotle Mexican Grill $1.99 Delivery|26.00
+Cho Dang Gol|23.83
+Chola Eclectic Indian Cuisine|30.00
+Chote Nawab|24.00
+Cipriani Le Specialita|35.00
+Coppola's East|32.00
+Crema Restaurante|31.00
+Delicatessen|27.20
+DespaÌ±a|20.50
+Dickson's Farmstand Meats|26.33
+Dig Inn Seasonal Market|27.00
+Dirty Bird To Go (archived)|28.00
+Dirty Bird to Go|23.25
+Don's Bogam BBQ & Wine Bar|30.00
+Donburi-ya|26.14
+Dos Caminos|28.63
+Dos Caminos Soho|24.00
+DuMont Burger|28.33
+El Parador Cafe|25.00
+Empanada Mama (closed)|26.62
+Emporio|25.00
+Five Guys Burgers and Fries|25.62
+Five Leaves|27.50
+Frank Restaurant|20.00
+Friend of a Farmer|31.33
+Gaia Italian Cafe|25.00
+Galli Restaurant|22.00
+Go! Go! Curry!|22.00
+Grand Sichuan International|31.00
+Haandi|27.00
+Hampton Chutney Co.|21.00
+Han Dynasty|27.41
+Hangawi|23.00
+Haru Gramercy Park|20.00
+Hatsuhana|28.00
+Haveli Indian Restaurant|23.50
+Hibino|28.00
+Hill Country Fried Chicken|27.36
+Hiroko's Place|32.00
+Hot Kitchen|33.00
+Hummus Place|28.00
+Hunan Manor|31.00
+Il Bambino|34.00
+Izakaya Ten|27.00
+J. G. Melon|28.47
+Jack's Wife Freda|27.72
+Joe's Shanghai _Àü£¾÷´|27.75
+Junoon|25.20
+Kambi Ramen House|35.00
+Kanoyama|29.00
+Klong|35.00
+Kori Restaurant and Bar|26.00
+L'Express|25.33
+La Follia|28.00
+Lamarca Pasta|23.00
+Lantern Thai Kitchen|28.25
+Le Grainne Cafe|26.00
+Le Zie 2000 Trattoria|22.00
+Lucky Strike|21.00
+Lucky's Famous Burgers|26.00
+Mamoun's Falafel|25.86
+Market Table|21.00
+Melt Shop|27.64
+Mira Sushi|32.50
+Mission Cantina|28.00
+Momoya|27.30
+Moonstruck on Second|27.00
+Nha Trang One|23.00
+Nobu Next Door|27.76
+Olea|23.00
+Olive Garden|23.50
+Osteria Morini|27.43
+Otto Enoteca Pizzeria|29.00
+P.J. Clarke's|28.20
+Parm|27.31
+Paul & Jimmy's|33.00
+Pepe Giallo|32.00
+Pepe Rosso To Go|26.29
+Philippe Chow|28.00
+Piccolo Angolo|27.50
+Pinto Nouveau Thai Bistro|26.75
+Pongsri Thai|27.00
+Posto|23.00
+Prosperity Dumpling|23.67
+Pylos|25.80
+Ravagh Persian Grill|31.67
+RedFarm Broadway|27.59
+RedFarm Hudson|27.16
+Rohm Thai|31.00
+Room Service|27.33
+Rubirosa|28.24
+Rye House|26.00
+S'MAC|29.42
+Samurai Mama|21.00
+Sarabeth's|28.00
+Sarabeth's East|28.86
+Sarabeth's Restaurant|23.71
+Sarabeth's West|21.00
+Saravanaa Bhavan|29.20
+Schnipper's Quality Kitchen|28.00
+Serafina Fabulous Pizza|27.60
+Shake Shack|27.95
+Socarrat Paella Bar|23.00
+Song Thai Restaurant & Bar|21.00
+Spice Thai|34.00
+Sushi Choshi|35.00
+Sushi Samba|29.09
+Sushi of Gari|28.19
+Sushi of Gari 46|27.54
+Sushi of Gari Tribeca|28.13
+TAO|26.78
+Tamarind TriBeCa|26.96
+Tarallucci e Vino Restaurant|24.50
+Taro Sushi|35.00
+Terakawa Ramen|26.67
+The Kati Roll Company|27.38
+The Loop|26.75
+The MasalaWala|32.00
+The Meatball Shop|27.18
+The Odeon|31.67
+The Smile|26.11
+Tony's Di Napoli|28.80
+Tortaria|26.00
+Tres Carnes|27.00
+UVA Wine Bar & Restaurant|30.50
+V-Nam Cafe|26.00
+Vanessa's Dumpling House|25.56
+Vanessa's Dumplings|26.54
+Vezzo Thin Crust Pizza|27.00
+Wa Jeal|32.00
+Waverly Diner|25.00
+Westville Hudson|25.67
+Wo Hop Restaurant|22.00
+Woorijip|26.00
+Xe May Sandwich Shop|26.50
+Xi'an Famous Foods|31.00
+Yama 49|26.00
+Yama Japanese Restaurant|26.94
+Zero Otto Nove|30.00
+brgr|25.00
+da Umberto|24.33
+ilili Restaurant|26.39
+indikitch|30.75
+== Q3 ==
+Kambi Ramen House|32.93|19.00
+Bhatti Indian Grill|31.12|22.50
+Lucky Strike|29.25|21.00
+Rohm Thai|29.10|23.00
+Klong|29.05|24.00
+Socarrat Paella Bar|25.22|20.00
+Byblos Restaurant|24.74|18.00
+Bistango|23.04|20.00
+Delicatessen|22.79|19.40
+Le Grainne Cafe|22.61|23.00
+Go! Go! Curry!|22.41|23.67
+DuMont Burger|21.95|23.00
+Chipotle Mexican Grill $1.99 Delivery|21.38|23.87
+Hill Country Fried Chicken|20.89|22.64
+Tarallucci e Vino Restaurant|20.35|24.00
+Dickson's Farmstand Meats|20.31|22.67
+CafÌ© China|19.90|23.67
+== Q4 ==
+Weekend|150.98
