@@ -2,7 +2,7 @@
 
 Date:16 December 2026
 
-
+<!-- ai-assisted: #9 (R) -->
 
 1. **Package Structure**
 * model: Holds case class FoodOrder(restaurantName: String, costOfOrder: Double, dayOfWeek: String, prepTime: Double, deliveryTime: Double) which represents one immutable food order record. Defines ParseError ADT as a sealed trait with error cases WrongColumnCount, MissingField, BadNumber, and DuplicateFound.
